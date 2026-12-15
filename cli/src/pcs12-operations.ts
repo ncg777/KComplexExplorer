@@ -46,7 +46,6 @@ export interface PCS12Analysis {
   intervalVectorEntropy: number;
   intervalVectorEntropyLevel: EntropyLevel;
   symmetries: number[];
-  tensionPartition: number[];
   cardinality: number;
 }
 
@@ -113,7 +112,6 @@ export function analyzePCS12(pcs: PCS12): PCS12Analysis {
     intervalVectorEntropy,
     intervalVectorEntropyLevel: classifyIntervalVectorEntropy(intervalVectorEntropy, pcs.getK()),
     symmetries: pcs.getSymmetries(),
-    tensionPartition: pcs.getTensionPartition(),
     cardinality: pcs.getK(),
   };
 }
@@ -146,7 +144,6 @@ export function formatAnalysis(analysis: PCS12Analysis): string {
     `Interval vector: ${analysis.intervalVector.join(' ')}`,
     `Interval vector entropy: ${analysis.intervalVectorEntropy.toFixed(3)} (${analysis.intervalVectorEntropyLevel})`,
     `Symmetries: ${analysis.symmetries.join(' ') || 'None'}`,
-    `Tension partition: ${analysis.tensionPartition.join(' ') || 'None'}`,
     `Cardinality (k): ${analysis.cardinality}`,
   ].join('\n');
 }
